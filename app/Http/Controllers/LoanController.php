@@ -62,10 +62,36 @@ class LoanController extends Controller
 
     public function create()
     {
-        return view('loans-create', [
+        return view('create', [
             'books' => Book::orderBy('title')->get(),
             'categories' => Category::orderBy('name')->get(),
             'employees' => Employee::orderBy('name')->get(),
         ]);
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|exists:books,title',
+            'customer_name' => 'required|max:255',
+            'employee_id' => 'required|exists:employees,id',
+        ], [
+            'title.required' => 'Izvēlieties grāmatu.',
+            'title.exists' => 'Šāda grāmata nav atrasta.',
+            'customer_name.required' => 'Ierakstiet lasītāja vārdu.',
+            'employee_id.required' => 'Izvēlieties darbinieku.',
+        ]);
+
+        $book = Book::where('title', $request->title)->first();
+        $customer = Customer::firstOrCreate(['name' => $request->customer_name]);
+
+        Loan::create([
+            'book_id' => $book->id,
+            'customer_id' => $customer->id,
+            'employee_id' => $request->employee_id,
+            'loaned_at' => now(),
+        ]);
+
+        return redirect('/loans');
     }
 }

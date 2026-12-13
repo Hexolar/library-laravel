@@ -7,6 +7,8 @@
         <button type="submit">Atpakaļ</button>
     </form>
 
+    <a href="/loans/create">Pievienot izsniegumu</a>
+
     <form method="GET" action="/loans">
         <select name="category_id">
             <option value="">Visas kategorijas</option>
