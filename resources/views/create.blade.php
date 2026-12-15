@@ -1,10 +1,11 @@
 <x-layout title="Jauns izsniegums">
-    <h1>Jauns izsniegums</h1>
-    <a href="/loans">Atpakaļ uz sarakstu</a>
+    <div class="toolbar">
+        <a href="/loans" class="pill-btn">Atpakaļ uz sarakstu</a>
+    </div>
 
-    <form method="POST" action="/loans">
+    <form method="POST" action="/loans" class="form-card">
         @csrf
-        <div>
+        <div class="form-row">
             <label>Grāmata:</label>
             <input type="text" name="title" id="title" list="books" value="{{ old('title') }}" autocomplete="off">
             <datalist id="books">
@@ -13,7 +14,8 @@
                 @endforeach
             </datalist>
         </div>
-        <div>
+
+        <div class="form-row">
             <label>Kategorija:</label>
             <select id="category" disabled>
                 <option value="">-</option>
@@ -22,12 +24,12 @@
                 @endforeach
             </select>
         </div>
-        <div>
+        <div class="form-row">
             <label>Lasītājs:</label>
             <input type="text" name="customer_name" value="{{ old('customer_name') }}">
         </div>
 
-        <div>
+        <div class="form-row">
             <label>Darbinieks:</label>
             <select name="employee_id">
                 <option value="">Izvēlēties</option>
@@ -37,10 +39,12 @@
             </select>
         </div>
         @foreach ($errors->all() as $error)
-            <p style="color: red;">{{ $error }}</p>
+            <p class="error">{{ $error }}</p>
         @endforeach
 
-        <button type="submit">Saglabāt</button>
+        <div class="form-actions">
+            <button type="submit" class="pill-btn">Saglabāt</button>
+        </div>
     </form>
 
     <script>

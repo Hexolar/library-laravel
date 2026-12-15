@@ -1,0 +1,234 @@
+:root {
+    --green: #21835a;
+    --green-dark: #186a47;
+    --bg: #e5f7e6;
+    --light: #d4efdc;
+    --red: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: 'Cabin', Arial, sans-serif;
+    color: #1d3d2e;
+}
+
+/* Header and page */
+.site-header {
+    background: var(--green);
+    padding: 28px 16px;
+    text-align: center;
+}
+
+.site-header h1 {
+    margin: 0;
+    color: #fff;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 400;
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+/* Pill buttons and dropdowns */
+.pill-btn,
+.pill-select {
+    display: inline-block;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.pill-btn:hover { background: var(--light); }
+
+.pill-btn-danger { color: var(--red); }
+
+/* Employee cards (home page) */
+.employee-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 180px);
+    gap: 16px;
+    justify-content: center;
+}
+
+.employee-card {
+    background: var(--green);
+    color: #fff;
+    border-radius: 6px;
+    padding: 10px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.employee-card form { width: 100%; margin: 0; }
+
+.employee-card .pill-btn,
+.employee-card .pill-select { width: 100%; }
+
+.avatar {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 14px;
+    object-fit: contain;
+}
+
+.employee-name { font-size: 18px; }
+.status-label { font-weight: 700; font-size: 18px; }
+.status-value { font-size: 18px; }
+
+/* Loans page: buttons row and filter */
+.toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.toolbar form { margin: 0; }
+
+.toolbar .pill-btn {
+    background: var(--green);
+    color: #fff;
+}
+
+.toolbar .pill-btn:hover { background: var(--green-dark); }
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    background: var(--green);
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.filter-bar label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.filter-bar select,
+.filter-bar input {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    background: #fff;
+    color: #000;
+}
+
+/* Loans table */
+.table-wrap { overflow-x: auto; }
+
+.loans-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.loans-table th {
+    background: var(--green);
+    color: #fff;
+    text-align: left;
+    padding: 10px 12px;
+}
+
+.loans-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--light);
+}
+
+.loans-table tr:nth-child(even) td { background: #f3fbf4; }
+
+.loans-table .pill-btn {
+    background: var(--green);
+    color: #fff;
+    padding: 4px 14px;
+}
+
+.loans-table .pill-btn:hover { background: var(--green-dark); }
+
+.loans-table .pill-btn-danger {
+    background: #fff;
+    color: var(--red);
+    border: 1px solid var(--red);
+}
+
+.loans-table .pill-btn-danger:hover { background: #fbe3e0; }
+
+/* Create and edit forms */
+.form-card {
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--green);
+    color: #fff;
+    border-radius: 6px;
+    padding: 24px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-row label { font-weight: 700; }
+
+.form-row input,
+.form-row select {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font: inherit;
+    background: #fff;
+    color: #000;
+}
+
+.form-row select:disabled {
+    background: var(--light);
+    color: #333;
+    opacity: 1;
+}
+
+.form-actions { margin-top: 8px; }
+
+/* Error messages */
+.error {
+    color: var(--red);
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.form-card .error {
+    background: #fff;
+    border-radius: 6px;
+    padding: 6px 12px;
+}

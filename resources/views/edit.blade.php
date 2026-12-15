@@ -1,11 +1,12 @@
 <x-layout title="Rediģēt izsniegumu">
-    <h1>Rediģēt izsniegumu #{{ $loan->id }}</h1>
-    <a href="/loans">Atpakaļ uz sarakstu</a>
+    <div class="toolbar">
+        <a href="/loans" class="pill-btn">Atpakaļ uz sarakstu</a>
+    </div>
 
-    <form method="POST" action="/loans/{{ $loan->id }}">
+    <form method="POST" action="/loans/{{ $loan->id }}" class="form-card">
         @csrf
         @method('PUT')
-        <div>
+        <div class="form-row">
             <label>Grāmata:</label>
             <input type="text" name="title" id="title" list="books" value="{{ old('title', $loan->book->title) }}" autocomplete="off">
             <datalist id="books">
@@ -15,7 +16,7 @@
             </datalist>
         </div>
 
-        <div>
+        <div class="form-row">
             <label>Kategorija:</label>
             <select id="category" disabled>
                 <option value="">-</option>
@@ -25,12 +26,12 @@
             </select>
         </div>
 
-        <div>
+        <div class="form-row">
             <label>Lasītājs:</label>
             <input type="text" name="customer_name" value="{{ old('customer_name', $loan->customer->name) }}">
         </div>
 
-        <div>
+        <div class="form-row">
             <label>Darbinieks:</label>
             <select name="employee_id">
                 @foreach ($employees as $employee)
@@ -39,21 +40,24 @@
             </select>
         </div>
 
-        <div>
+        <div class="form-row">
             <label>Izsniegta:</label>
             <input type="date" name="loaned_at" value="{{ old('loaned_at', $loan->loaned_at->format('Y-m-d')) }}">
         </div>
 
-        <div>
+        <div class="form-row">
             <label>Atgriezta:</label>
             <input type="date" name="returned_at" value="{{ old('returned_at', $loan->returned_at?->format('Y-m-d')) }}">
         </div>
         @foreach ($errors->all() as $error)
-            <p style="color: red;">{{ $error }}</p>
+            <p class="error">{{ $error }}</p>
         @endforeach
 
-        <button type="submit">Saglabāt</button>
+        <div class="form-actions">
+            <button type="submit" class="pill-btn">Saglabāt</button>
+        </div>
     </form>
+
     <script>
         const title = document.getElementById('title');
         const category = document.getElementById('category');
