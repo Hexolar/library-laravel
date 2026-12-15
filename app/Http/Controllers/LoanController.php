@@ -94,4 +94,52 @@ class LoanController extends Controller
 
         return redirect('/loans');
     }
+
+    public function edit(Loan $loan)
+    {
+        return view('edit', [
+            'loan' => $loan->load('book', 'customer'),
+            'books' => Book::orderBy('title')->get(),
+            'categories' => Category::orderBy('name')->get(),
+            'employees' => Employee::orderBy('name')->get(),
+        ]);
+    }
+
+    public function update(Request $request, Loan $loan)
+    {
+        $request->validate([
+            'title' => 'required|exists:books,title',
+            'customer_name' => 'required|max:255',
+            'employee_id' => 'required|exists:employees,id',
+            'loaned_at' => 'required|date',
+            'returned_at' => 'nullable|date|after_or_equal:loaned_at',
+        ], [
+            'title.required' => 'Izvēlieties grāmatu.',
+            'title.exists' => 'Šāda grāmata nav atrasta.',
+            'customer_name.required' => 'Ierakstiet lasītāja vārdu.',
+            'employee_id.required' => 'Izvēlieties darbinieku.',
+            'loaned_at.required' => 'Norādiet izsniegšanas datumu.',
+            'returned_at.after_or_equal' => 'Atgriešanas datums nevar būt agrāks par izsniegšanas datumu.',
+        ]);
+
+        $book = Book::where('title', $request->title)->first();
+        $customer = Customer::firstOrCreate(['name' => $request->customer_name]);
+
+        $loan->update([
+            'book_id' => $book->id,
+            'customer_id' => $customer->id,
+            'employee_id' => $request->employee_id,
+            'loaned_at' => $request->loaned_at,
+            'returned_at' => $request->returned_at,
+        ]);
+
+        return redirect('/loans');
+    }
+
+    public function destroy(Loan $loan)
+    {
+        $loan->delete();
+
+        return redirect('/loans');
+    }
 }

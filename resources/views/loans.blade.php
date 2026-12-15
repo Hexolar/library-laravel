@@ -44,6 +44,7 @@
             <th>Darbinieks</th>
             <th>Izsniegta</th>
             <th>Atgriezta</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -56,10 +57,18 @@
                 <td>{{ $loan->employee->name }}</td>
                 <td>{{ $loan->loaned_at->format('d.m.Y') }}</td>
                 <td>{{ $loan->returned_at?->format('d.m.Y') ?: '-' }}</td>
+                <td>
+                    <a href="/loans/{{ $loan->id }}/edit">Rediģēt</a>
+                    <form method="POST" action="/loans/{{ $loan->id }}" style="display: inline;" onsubmit="return confirm('Dzēst šo izsniegumu?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Dzēst</button>
+                    </form>
+                </td>
             </tr>
         @empty
             <tr>
-                <td colspan="7">Nav atrasts neviens izsniegums pēc izvēlētajiem filtriem.</td>
+                <td colspan="8">Nav atrasts neviens izsniegums pēc izvēlētajiem filtriem.</td>
             </tr>
         @endforelse
         </tbody>

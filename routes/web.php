@@ -11,3 +11,6 @@ Route::post('/logout', [EmployeeController::class, 'logout']);
 Route::get('/loans', [LoanController::class, 'index']);
 Route::get('/loans/create', [LoanController::class, 'create']);
 Route::post('/loans', [LoanController::class, 'store']);
+Route::get('/loans/{loan}/edit', [LoanController::class, 'edit']);
+Route::put('/loans/{loan}', [LoanController::class, 'update']);
+Route::delete('/loans/{loan}', [LoanController::class, 'destroy']);
