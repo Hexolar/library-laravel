@@ -1,59 +1,165 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Library
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple Laravel website for a city library. Employees log in on a welcome page, see the loans table, and can add, edit, filter and delete loans.
 
-## About Laravel
+Built with Laravel, PostgreSQL and Laragon.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## For developers
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Requirements
 
-## Learning Laravel
+- Laragon (PHP 8.2 or newer, Composer)
+- PostgreSQL (version 18 or 19) installed as a Windows service
+- HeidiSQL
+- PHP extensions `pdo_pgsql` and `pgsql` enabled (Laragon: `Menu > PHP > Extensions`)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Install the project
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Put the project folder in `C:\laragon\www\library`, then in the Laragon terminal:
 
-## Laravel Sponsors
+```bash
+cd C:\laragon\www\library
+composer install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Set up the `.env` file
 
-### Premium Partners
+If there is no `.env` file, copy `.env.example` and rename the copy to `.env`. Then change these lines:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=library
+DB_USERNAME=postgres
+DB_PASSWORD=your_password
 
-## Contributing
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- `DB_PASSWORD` is the password you set when installing PostgreSQL. It can be different on every computer.
+- The last three lines store sessions, cache and queues in files. Without them the site crashes with `relation "sessions" does not exist`, because the database only contains the library tables.
 
-## Code of Conduct
+Then generate the app key and clear the config cache:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan key:generate
+php artisan config:clear
+```
 
-## Security Vulnerabilities
+### 3. Import the database with HeidiSQL
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The database is in `database/migrations/library.sql`. It creates all the tables (`branches`, `categories`, `books`, `customers`, `employees`, `loans`) and fills them with sample data.
 
-## License
+1. Open HeidiSQL and create a session with these settings:
+   - Network type: `PostgreSQL (TCP/IP)`
+   - Library: `libpq-12.dll`
+   - Hostname / IP: `127.0.0.1`
+   - User: `postgres`
+   - Password: your PostgreSQL password
+   - Port: `5432`
+2. Click `Open`, go to the `Query` tab and run:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```sql
+   CREATE DATABASE library ENCODING 'UTF8';
+   ```
+
+3. Open the Session manager (`File > Session manager`), select your session, type `library` in the **Databases** field, click `Save`, then `Open`.
+4. Check that you are in the right database by running:
+
+   ```sql
+   SELECT current_database();
+   ```
+
+   It must return `library`.
+5. Go to `File > Load SQL file` and pick `database/migrations/library.sql`, or paste its contents into the `Query` tab. Press `F9` to run it.
+6. Expand `public` in the left panel and press `F5`. You should see 6 tables.
+
+HeidiSQL shows the schemas of the connected database (`public`), not a list of databases. That is normal.
+
+> Do not run `php artisan migrate`. The tables already come from `library.sql`.
+> Do not run the seeder if you imported `library.sql`. The data is already there, and running it again fails because emails and category names are unique.
+
+### 4. Run the site
+
+In the Laragon terminal:
+
+```bash
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000`. With Laragon's auto virtual hosts, `http://library.test` works too.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `could not find driver` | Enable `pdo_pgsql` and `pgsql` in Laragon's PHP extensions and restart Laragon. |
+| `password authentication failed` | `DB_PASSWORD` in `.env` does not match the PostgreSQL password. Run `php artisan config:clear` after changing it. |
+| `relation "sessions" does not exist` | Add the three `SESSION_DRIVER`, `CACHE_STORE` and `QUEUE_CONNECTION` lines to `.env`. |
+| Encryption or `APP_KEY` error | Run `php artisan key:generate`. |
+| Styles not updating | Reload the page with `Ctrl + F5`. |
+
+---
+
+## For employees
+
+### Welcome page
+
+The first page shows a card for every employee with their name, a **Log in** button, their current status and a dropdown.
+
+**Statuses**
+
+- **Available**: the employee is free but not using the system.
+- **Unavailable**: the employee is not working. An unavailable employee cannot log in.
+- **Active**: the employee is logged in and using the system. This status is set automatically and cannot be picked from the dropdown.
+
+**Changing availability**
+
+Use the dropdown on your card and choose **Available** or **Unavailable**. The status changes immediately.
+
+**Logging in**
+
+1. Make sure your status is **Available**. If it says **Unavailable**, switch it to **Available** first.
+2. Click **Log in** on your card.
+3. Your status becomes **Active** and the loans page opens.
+
+### Loans page
+
+The table shows every loan with the book, its category, the reader, the employee who issued it, the loan date and the return date. A dash in the return column means the book has not been returned yet.
+
+**Filtering**
+
+Use the green bar above the table. You can combine the filters:
+
+- **Category**: show only books from one category.
+- **No / Līdz**: show loans issued from a date, and returned up to a date. The end date cannot be earlier than the start date, otherwise a red message appears.
+- **Visas / Atgrieztas / Neatgrieztas**: show all loans, only returned ones, or only the ones still out.
+
+Click **Filtrēt** to apply the filters and **Notīrīt** to clear them. If nothing matches, the table shows a message that no loans were found.
+
+**Adding a loan**
+
+1. Click **Pievienot izsniegumu**.
+2. Start typing the book title. The list narrows down as you type. Pick the book, and its category fills in automatically.
+3. Type the reader's name. A new reader is added automatically.
+4. Choose the employee from the dropdown.
+5. Click **Saglabāt**. The loan gets today's date.
+
+**Editing a loan**
+
+1. Click **Rediģēt** on the row.
+2. Change the book, reader, employee or dates. The return date can stay empty while the book is out, and it cannot be earlier than the loan date.
+3. Click **Saglabāt**.
+
+**Deleting a loan**
+
+Click **Dzēst** on the row and confirm the popup. A deleted loan cannot be restored.
+
+### Leaving
+
+Click **Atpakaļ** at the top of the loans page. You are logged out and your status goes back to **Available**. If you leave the page without clicking it, your status stays **Active**.
